@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday, Bestie! 🎂</title>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Playfair+Display:ital,wght@0,400;1,400&family=Quicksand:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --rose: #FF6B9D;
+    --blush: #FFB3CC;
+    --gold: #FFD700;
+    --lavender: #C8A8E9;
+    --mint: #A8E6CF;
+    --peach: #FFCBA4;
+    --cream: #FFF8F0;
+    --deep: #3D1A3E;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Quicksand', sans-serif;
+    background: linear-gradient(135deg, #1a0a2e 0%, #2d1b4e 40%, #1a0a2e 100%);
+    min-height: 100vh;
+    overflow-x: hidden;
+    cursor: default;
+  }
+
+  /* Stars background */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      radial-gradient(1px 1px at 20% 30%, rgba(255,255,255,0.6) 0%, transparent 100%),
+      radial-gradient(1px 1px at 60% 10%, rgba(255,255,255,0.5) 0%, transparent 100%),
+      radial-gradient(1px 1px at 80% 50%, rgba(255,255,255,0.4) 0%, transparent 100%),
+      radial-gradient(1px 1px at 40% 80%, rgba(255,255,255,0.6) 0%, transparent 100%),
+      radial-gradient(2px 2px at 10% 60%, rgba(255,255,255,0.3) 0%, transparent 100%),
+      radial-gradient(1px 1px at 90% 20%, rgba(255,255,255,0.5) 0%, transparent 100%),
+      radial-gradient(1px 1px at 55% 55%, rgba(255,255,255,0.4) 0%, transparent 100%),
+      radial-gradient(2px 2px at 30% 15%, rgba(255,255,255,0.3) 0%, transparent 100%),
+      radial-gradient(1px 1px at 70% 75%, rgba(255,255,255,0.5) 0%, transparent 100%),
+      radial-gradient(1px 1px at 15% 90%, rgba(255,255,255,0.4) 0%, transparent 100%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* ======================== SCENE ======================== */
+  #scene {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    z-index: 1;
+  }
+
+  /* ======================== TITLE ======================== */
+  .title-area {
+    text-align: center;
+    margin-bottom: 30px;
+    animation: floatIn 1.2s ease-out;
+  }
+
+  .title-area h1 {
+    font-family: 'Dancing Script', cursive;
+    font-size: clamp(2.5rem, 7vw, 5rem);
+    color: var(--gold);
+    text-shadow: 0 0 30px rgba(255,215,0,0.5), 0 2px 4px rgba(0,0,0,0.3);
+    line-height: 1.1;
+  }
+
+  .title-area p {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    color: var(--blush);
+    font-size: clamp(0.9rem, 2.5vw, 1.2rem);
+    margin-top: 8px;
+    opacity: 0.85;
+  }
+
+  /* ======================== BALLOON FIELD ======================== */
+  #balloon-field {
+    position: relative;
+    width: min(700px, 95vw);
+    height: 380px;
+    margin-bottom: 30px;
+  }
+
+  .balloon-wrap {
+    position: absolute;
+    cursor: pointer;
+    animation: sway 3s ease-in-out infinite, riseUp 1s ease-out forwards;
+    transform-origin: 50% 100%;
+    user-select: none;
+    animation-fill-mode: both;
+  }
+
+  .balloon-wrap:hover .balloon-body {
+    filter: brightness(1.15) saturate(1.2);
+    transform: scale(1.05);
+    transition: transform 0.2s, filter 0.2s;
+  }
+
+  .balloon-body {
+    width: 70px;
+    height: 85px;
+    border-radius: 50% 50% 50% 50% / 55% 55% 45% 45%;
+    position: relative;
+    transition: transform 0.2s, filter 0.2s;
+    box-shadow: inset -12px -8px 25px rgba(0,0,0,0.2), inset 6px 5px 15px rgba(255,255,255,0.35);
+  }
+
+  .balloon-shine {
+    position: absolute;
+    top: 14px;
+    left: 14px;
+    width: 18px;
+    height: 22px;
+    background: radial-gradient(ellipse, rgba(255,255,255,0.7) 0%, transparent 70%);
+    border-radius: 50%;
+    transform: rotate(-30deg);
+    pointer-events: none;
+  }
+
+  .balloon-knot {
+    width: 10px;
+    height: 12px;
+    background: inherit;
+    margin: 0 auto;
+    border-radius: 0 0 50% 50%;
+    filter: brightness(0.75);
+  }
+
+  .balloon-string {
+    width: 2px;
+    height: 90px;
+    background: rgba(255,255,255,0.35);
+    margin: 0 auto;
+    border-radius: 2px;
+    position: relative;
+  }
+
+  .balloon-string::after {
+    content: '';
+    display: block;
+    width: 2px;
+    height: 100%;
+    background: inherit;
+    border-radius: 2px;
+    animation: stringSway 3s ease-in-out infinite;
+  }
+
+  /* ======================== POP ANIMATION ======================== */
+  @keyframes pop {
+    0%   { transform: scale(1); opacity: 1; }
+    30%  { transform: scale(1.4); opacity: 0.9; }
+    60%  { transform: scale(0.1); opacity: 0.5; }
+    100% { transform: scale(0); opacity: 0; }
+  }
+
+  @keyframes confettiPiece {
+    0%   { transform: translate(0,0) rotate(0deg); opacity: 1; }
+    100% { transform: translate(var(--tx), var(--ty)) rotate(var(--tr)); opacity: 0; }
+  }
+
+  .popping {
+    animation: pop 0.35s ease-out forwards !important;
+    pointer-events: none;
+  }
+
+  .confetti-dot {
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    pointer-events: none;
+    animation: confettiPiece 0.8s ease-out forwards;
+  }
+
+  /* ======================== SWAY ======================== */
+  @keyframes sway {
+    0%, 100% { transform: rotate(-4deg); }
+    50%       { transform: rotate(4deg); }
+  }
+
+  @keyframes riseUp {
+    from { opacity: 0; transform: translateY(60px) rotate(0deg); }
+    to   { opacity: 1; }
+  }
+
+  @keyframes stringSway {
+    0%, 100% { transform: skewX(-3deg); }
+    50%       { transform: skewX(3deg); }
+  }
+
+  @keyframes floatIn {
+    from { opacity: 0; transform: translateY(-30px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ======================== LETTER CARD ======================== */
+  #letter-card {
+    background: linear-gradient(145deg, #fffdf7, #fff5f8);
+    border-radius: 24px;
+    padding: 40px 44px;
+    max-width: 600px;
+    width: 90vw;
+    box-shadow: 0 25px 80px rgba(0,0,0,0.4), 0 0 0 1px rgba(255,200,200,0.2), inset 0 1px 0 rgba(255,255,255,0.8);
+    position: relative;
+    overflow: hidden;
+    animation: floatIn 1.5s ease-out 0.3s both;
+  }
+
+  #letter-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      repeating-linear-gradient(
+        0deg,
+        transparent,
+        transparent 27px,
+        rgba(200,168,233,0.12) 27px,
+        rgba(200,168,233,0.12) 28px
+      );
+    pointer-events: none;
+    border-radius: 24px;
+  }
+
+  .letter-deco {
+    position: absolute;
+    font-size: 3rem;
+    opacity: 0.08;
+    pointer-events: none;
+  }
+  .letter-deco.tl { top: 10px; left: 15px; }
+  .letter-deco.br { bottom: 10px; right: 15px; transform: rotate(180deg); }
+
+  .letter-greeting {
+    font-family: 'Dancing Script', cursive;
+    font-size: 2rem;
+    color: var(--rose);
+    margin-bottom: 16px;
+    text-shadow: 0 1px 3px rgba(255,107,157,0.2);
+  }
+
+  .letter-body {
+    font-family: 'Playfair Display', serif;
+    color: #4a2545;
+    line-height: 2.0;
+    font-size: 1rem;
+    white-space: pre-line;
+  }
+
+  .letter-sign {
+    font-family: 'Dancing Script', cursive;
+    font-size: 1.6rem;
+    color: var(--rose);
+    margin-top: 20px;
+    text-align: right;
+  }
+
+  .heart-divider {
+    text-align: center;
+    font-size: 1.2rem;
+    color: var(--rose);
+    letter-spacing: 6px;
+    margin: 18px 0;
+    opacity: 0.6;
+  }
+
+  /* ======================== HINT BAR ======================== */
+  #hint {
+    margin-top: 20px;
+    color: rgba(255,200,220,0.65);
+    font-size: 0.85rem;
+    text-align: center;
+    letter-spacing: 1px;
+    animation: floatIn 2s ease-out 1s both;
+  }
+
+  /* ======================== PEEKING MESSAGE ======================== */
+  .peek-msg {
+    position: absolute;
+    background: white;
+    border-radius: 16px;
+    padding: 14px 18px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.4);
+    font-family: 'Dancing Script', cursive;
+    font-size: 1.1rem;
+    color: #c23d75;
+    text-align: center;
+    pointer-events: none;
+    animation: peekAnim 2.5s ease-out forwards;
+    z-index: 50;
+    white-space: nowrap;
+    min-width: 120px;
+  }
+
+  @keyframes peekAnim {
+    0%   { opacity: 0; transform: scale(0.3) translateY(10px); }
+    20%  { opacity: 1; transform: scale(1.05) translateY(-5px); }
+    40%  { transform: scale(1) translateY(0); }
+    70%  { opacity: 1; }
+    100% { opacity: 0; transform: translateY(-30px) scale(0.9); }
+  }
+
+  /* ======================== SUCCESS TOAST ======================== */
+  #toast {
+    position: fixed;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%) translateY(80px);
+    background: linear-gradient(135deg, var(--rose), #c94b8a);
+    color: white;
+    padding: 14px 28px;
+    border-radius: 50px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    box-shadow: 0 10px 40px rgba(255,107,157,0.4);
+    transition: transform 0.4s ease, opacity 0.4s;
+    opacity: 0;
+    z-index: 2000;
+  }
+
+  #toast.show {
+    transform: translateX(-50%) translateY(0);
+    opacity: 1;
+  }
+
+  /* ======================== FLOATING HEARTS ======================== */
+  .floating-heart {
+    position: fixed;
+    font-size: 1.2rem;
+    animation: heartFloat 4s ease-out forwards;
+    pointer-events: none;
+    z-index: 500;
+  }
+
+  @keyframes heartFloat {
+    0%   { transform: translateY(0) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(-200px) rotate(20deg); opacity: 0; }
+  }
+
+  /* ======================== RESPONSIVE ======================== */
+  @media (max-width: 500px) {
+    #balloon-field { height: 300px; }
+    .balloon-body { width: 55px; height: 68px; }
+    .balloon-string { height: 70px; }
+    #letter-card { padding: 28px 22px; }
+    .letter-body { font-size: 0.9rem; }
+  }
+</style>
+</head>
+<body>
+
+<div id="scene">
+  <div class="title-area">
+    <h1>✨ Happy Birthday! ✨</h1>
+    <p>Pop the balloons to unlock your special message 🎉</p>
+  </div>
+
+  <div id="balloon-field"></div>
+
+  <div id="letter-card">
+    <div class="letter-deco tl">🌸</div>
+    <div class="letter-deco br">🌸</div>
+
+    <div class="letter-greeting" id="letter-greeting">Happy Birthday, Meitcy!</div>
+    <div class="heart-divider">♥ · ♥ · ♥</div>
+    <div class="letter-body" id="letter-body">I was thinking of writing something dramatic and poetic for your birthday but let's be honest, you'd probably laugh at me, so here we are.
+
+First of all, happy birthday to my favorite human who somehow survived another year of being amazing, chaotic, and effortlessly cool. Honestly, it's impressive.
+
+Even though we don't talk as much these days, I just want you to know you still randomly live in my head rent-free. Sometimes a place, a song, or even the most ordinary moment reminds me of you. IT Park, Tops/Busay, museum trip, UC Breakout, SM Seaside, concerts, SHS days, competitions, it's funny how those memories feel both far away and like they happened yesterday.
+
+I still laugh when I remember our small talks that somehow turned into deep talks. No matter how much time passes, those moments will always be a special chapter of my life.
+
+Thank you for always being there, whether you realized it or not. You've been one of those rare people who made things feel lighter, funnier, and just better. The world could be doing its usual nonsense, but somehow your presence always made everything feel okay.
+
+I hope life is being kind to you. Anyway, enough of my yapping session pura nakog motivational speaker.
+
+I hope your birthday is full of good food, great surprises, and the kind of happiness you truly deserve. Keep being you effortlessly wonderful, beautiful, and completely unforgettable.
+
+Arrivederci.
+
+Don't get too old, okay?</div>
+    <div class="letter-sign" id="letter-sign">Happy Birthday again, Meitcy</div>
+  </div>
+
+  <div id="hint">🎈 Click the balloons above to pop them!</div>
+</div>
+
+<div id="toast">🎉 All balloons popped! Happy Birthday! 🎂</div>
+
+<script>
+// ============ CONFIG ============
+const VIBE_COLORS = {
+  rainbow: ['#FF6B9D','#FF9F45','#FFE347','#5BFF7A','#47BBFF','#C84BFF','#FF6B6B'],
+  pastel:  ['#FFB3CC','#FFD4A8','#FFF2A8','#B8F0D0','#B8DEFF','#E0B8FF','#FFB8D0'],
+  gold:    ['#FFD700','#FFC107','#FF8F00','#FFB300','#F9A825','#FF6F00','#FFE082'],
+  neon:    ['#FF00AA','#AA00FF','#00DDFF','#39FF14','#FF6600','#FF0077','#FFEA00'],
+};
+
+const BALLOON_MESSAGES = [
+  '🎂 Happy Birthday!',
+  '💖 You are loved!',
+  '🌟 Shine bright!',
+  '✨ Dream big!',
+  '🎉 Celebrate YOU!',
+  '🦋 You are magic!',
+  '🌸 Stay golden!',
+  '💫 You are enough!',
+  '🎈 Live, laugh, love!',
+  '🌈 Be unstoppable!',
+  '👑 Queen vibes!',
+  '💎 Precious bestie!',
+  '🌙 Moonchild energy!',
+  '🦄 One of a kind!',
+  '🍰 Sweet as you!',
+];
+
+let config = {
+  name: 'Best Friend',
+  sender: 'Your Bestie',
+  vibe: 'rainbow',
+  count: 8,
+  message: ''
+};
+
+let poppedCount = 0;
+
+// ============ INIT ============
+function init() {
+  renderBalloons();
+}
+
+// ============ BALLOONS ============
+function renderBalloons() {
+  const field = document.getElementById('balloon-field');
+  field.innerHTML = '';
+  poppedCount = 0;
+
+  const colors = VIBE_COLORS[config.vibe];
+  const count = parseInt(config.count);
+
+  const positions = generatePositions(count, field.offsetWidth || 680, 380);
+
+  positions.forEach((pos, i) => {
+    const color = colors[i % colors.length];
+    const msg = BALLOON_MESSAGES[i % BALLOON_MESSAGES.length];
+    const delay = i * 0.15;
+
+    const wrap = document.createElement('div');
+    wrap.className = 'balloon-wrap';
+    wrap.style.cssText = `left:${pos.x}px; top:${pos.y}px; animation-delay:${delay}s, ${delay}s; animation-duration: ${2.5 + Math.random()}s, 1s;`;
+    wrap.dataset.msg = msg;
+    wrap.dataset.x = pos.x;
+    wrap.dataset.y = pos.y;
+
+    wrap.innerHTML = `
+      <div class="balloon-body" style="background: radial-gradient(circle at 38% 35%, ${lighten(color)}, ${color} 60%, ${darken(color)});">
+        <div class="balloon-shine"></div>
+      </div>
+      <div class="balloon-knot" style="background:${darken(color)};"></div>
+      <div class="balloon-string"></div>
+    `;
+
+    wrap.addEventListener('click', () => popBalloon(wrap));
+    field.appendChild(wrap);
+  });
+}
+
+function generatePositions(count, width, height) {
+  const positions = [];
+  const cols = Math.ceil(Math.sqrt(count * 1.6));
+  const rows = Math.ceil(count / cols);
+  const cellW = width / cols;
+  const cellH = height / rows;
+
+  for (let i = 0; i < count; i++) {
+    const col = i % cols;
+    const row = Math.floor(i / cols);
+    const x = col * cellW + cellW * 0.1 + Math.random() * cellW * 0.65;
+    const y = row * cellH + cellH * 0.05 + Math.random() * cellH * 0.5;
+    positions.push({ x: Math.min(x, width - 90), y: Math.min(y, height - 200) });
+  }
+  return positions;
+}
+
+function popBalloon(wrap) {
+  if (wrap.classList.contains('popping')) return;
+  wrap.classList.add('popping');
+
+  // Confetti burst
+  const rect = wrap.getBoundingClientRect();
+  const cx = rect.left + rect.width / 2;
+  const cy = rect.top + rect.height / 2;
+
+  const colors = VIBE_COLORS[config.vibe];
+  for (let i = 0; i < 12; i++) {
+    const dot = document.createElement('div');
+    dot.className = 'confetti-dot';
+    const angle = (i / 12) * 360;
+    const dist = 60 + Math.random() * 80;
+    const tx = Math.cos(angle * Math.PI / 180) * dist;
+    const ty = Math.sin(angle * Math.PI / 180) * dist - 30;
+    dot.style.cssText = `
+      left:${cx - 4}px; top:${cy - 4}px;
+      background:${colors[i % colors.length]};
+      --tx:${tx}px; --ty:${ty}px;
+      --tr:${Math.random() * 360}deg;
+      position:fixed; z-index:200;
+    `;
+    document.body.appendChild(dot);
+    setTimeout(() => dot.remove(), 900);
+  }
+
+  // Peek message
+  const peek = document.createElement('div');
+  peek.className = 'peek-msg';
+  peek.textContent = wrap.dataset.msg;
+  peek.style.cssText = `left:${Math.max(0, parseInt(wrap.dataset.x) - 30)}px; top:${parseInt(wrap.dataset.y) - 20}px;`;
+  wrap.parentElement.appendChild(peek);
+  setTimeout(() => peek.remove(), 2600);
+
+  // Floating heart
+  spawnHeart(cx, cy);
+
+  // Remove wrap after animation
+  setTimeout(() => wrap.remove(), 400);
+
+  poppedCount++;
+
+  // If all popped
+  if (poppedCount >= config.count) {
+    setTimeout(() => {
+      spawnHeart(window.innerWidth * 0.3, window.innerHeight * 0.5);
+      spawnHeart(window.innerWidth * 0.5, window.innerHeight * 0.5);
+      spawnHeart(window.innerWidth * 0.7, window.innerHeight * 0.5);
+    }, 200);
+    showToast('🎊 All balloons popped! Happy Birthday! 🎂');
+  }
+}
+
+function spawnHeart(x, y) {
+  const hearts = ['💖','💕','💗','💓','💝'];
+  for (let i = 0; i < 3; i++) {
+    const h = document.createElement('div');
+    h.className = 'floating-heart';
+    h.textContent = hearts[Math.floor(Math.random() * hearts.length)];
+    h.style.cssText = `left:${x + (Math.random()-0.5)*60}px; top:${y}px; animation-delay:${i * 0.1}s;`;
+    document.body.appendChild(h);
+    setTimeout(() => h.remove(), 4100);
+  }
+}
+
+// ============ TOAST ============
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 3500);
+}
+
+// ============ HELPERS ============
+function lighten(hex) {
+  return hex + 'cc';
+}
+function darken(hex) {
+  const num = parseInt(hex.slice(1), 16);
+  const r = Math.max(0, (num >> 16) - 40);
+  const g = Math.max(0, ((num >> 8) & 0xff) - 40);
+  const b = Math.max(0, (num & 0xff) - 40);
+  return `rgb(${r},${g},${b})`;
+}
+
+// Start!
+window.addEventListener('load', init);
+</script>
+</body>
+</html>
